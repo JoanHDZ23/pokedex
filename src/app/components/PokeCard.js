@@ -1,68 +1,41 @@
-import { useEffect, useState } from "react"
-import { Image, StyleSheet, Text, View } from "react-native"
-import { getPokemon } from "../../../services/pokemonApi";
+import { View, Text, Image, StyleSheet } from "react-native";
 
+export default function PokeCard({ value }) {
+  if (!value.pokemon) return null;
 
-export default function PokeCard({ poke }) {
-    const [pokemon, setPokemon] = useState(null);
-
-    useEffect(() => {
-        let mounted = true;
-        getPokemon(poke).then((data) => {
-            if (mounted) setPokemon(data);
-        });
-    }, [poke]);
-
-    if (!pokemon) return null;
   return (
-    <>
     <View style={styles.card}>
-      <Text style={styles.title}>{pokemon.name}</Text>
-
-      <Image
-        source={{ uri: pokemon.sprites.front_default }}
-        style={styles.image}
-      />
-
-      <View style={styles.types}>
-        {pokemon.types.map((t) => (
-          <Text key={t.slot} style={styles.type}>
-            {t.type.name}
-          </Text>
-        ))}
-      </View>
+      <Image source={{ uri: value.img }} style={styles.img} resizeMode="contain" />
     </View>
-    </>
-  )
+  );
 }
 
 const styles = StyleSheet.create({
-    card: {
-    backgroundColor: "#fff",
-    padding: 15,
-    borderRadius: 8,
-    height: "80%",
-    width: "100%",
-    marginBottom: 10,
+  card: {
+    // backgroundColor: "transparent",
     alignItems: "center",
+    justifyContent: "center",
+    width: "100%",
+    height: "100%",
   },
-  image: {
+  img: {
     width: 150,
     height: 150,
   },
-  title: {
-    fontSize: 18,
-    fontWeight: "bold",
-    textTransform: "capitalize",
-  },
-  types: {
-    flexDirection: "row",
-    gap: 10,
-    marginTop: 8,
-  },
-  type: {
-    fontSize: 14,
-    color: "#444",
-    textTransform: "capitalize",
-  },
-})
+  // name: {
+  //   fontWeight: "bold",
+  //   marginVertical: 5,
+  //   textTransform: "capitalize",
+  //   color: "#fff", 
+  // },
+  // types: {
+  //   flexDirection: "row",
+  //   gap: 5,
+  // },
+  // type: {
+  //   backgroundColor: "#4CAF50",
+  //   color: "#fff",
+  //   paddingHorizontal: 6,
+  //   borderRadius: 5,
+  // },
+});
